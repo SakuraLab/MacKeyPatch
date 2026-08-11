@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "id": "mackeypatch",
+  "version": "${version}",
+  "name": "MacKeyPatch",
+  "description": "Fixes macOS input method editing and F3 debug shortcut conflicts.",
+  "authors": [],
+  "contact": {},
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "moe.s4a.mackeypatch.client.MacKeyPatchClient"
+    ],
+    "main": [
+      "moe.s4a.mackeypatch.MacKeyPatch"
+    ]
+  },
+  "mixins": [
+    "mackeypatch.mixins.json",
+    {
+      "config": "mackeypatch.client.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "fabricloader": ">=${loader_version}",
+    "fabric-language-kotlin": ">=${kotlin_loader_version}",
+    "fabric-api": "*",
+    "minecraft": "${minecraft_version}"
+  }
+}
